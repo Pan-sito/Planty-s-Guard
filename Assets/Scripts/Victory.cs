@@ -9,7 +9,12 @@ public class Victory : MonoBehaviour
 
     private float totalEnemys;
 
-    public TextMeshProUGUI winConditionText;
+    private float actualHorde;
+
+    private float totalHordes;
+
+    public TextMeshProUGUI enemysDefeatedText;
+    public TextMeshProUGUI hordeText;
 
     public static Victory instance;
 
@@ -20,18 +25,38 @@ public class Victory : MonoBehaviour
 
     void Start()
     {
+        actualHorde = 1;
+        totalHordes = 3;
         totalEnemys = GameObject.FindGameObjectsWithTag("Enemy").Length;
-        winConditionText.text = $"Enemys defeated: {enemysDefeated}/{totalEnemys}";
+        enemysDefeatedText.text = $"Enemys defeated: {enemysDefeated}/{totalEnemys}";
+        hordeText.text = $"Hordes: {actualHorde}/{totalHordes}";
     }
 
-   
+  
     void Update()
     {
-        if (enemysDefeated >= totalEnemys)
+        if (enemysDefeated == totalEnemys)
+        {
+            if(actualHorde != 3)
+            {
+                actualHorde += 1;
+                enemysDefeated = 0;
+                totalEnemys = GameObject.FindGameObjectsWithTag("Enemy").Length;
+                enemysDefeatedText.text = $"Enemys defeated: {enemysDefeated}/{totalEnemys}";
+                hordeText.text = $"Hordes: {actualHorde}/{totalHordes}";
+            }
+            else
+            {
+                enemysDefeatedText.text = $"Enemys defeated: {enemysDefeated}/{totalEnemys}";
+                hordeText.text = $"Hordes: {actualHorde}/{totalHordes}";
+            }
+        }
+        if (actualHorde == totalHordes)
         {
             victoryScreen.SetActive(true);
             Time.timeScale = 0f;
         }
-        winConditionText.text = $"Enemys defeated: {enemysDefeated}/{totalEnemys}";
+        enemysDefeatedText.text = $"Enemys defeated: {enemysDefeated}/{totalEnemys}";
+        hordeText.text = $"Hordes: {actualHorde}/{totalHordes}";
     }
 }
