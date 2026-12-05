@@ -11,18 +11,12 @@ namespace StarterAssets
 		public Vector2 move;
 		public Vector2 look;
 		public bool jump;
-		public bool sprint;
 		public bool shoot;
-
-		[Header("Movement Settings")]
-		public bool analogMovement;
-		public bool lookFromTouch;
 
         [Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
 
-#if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)
 		{
 			MoveInput(value.Get<Vector2>());
@@ -32,27 +26,20 @@ namespace StarterAssets
 		{
 			if(cursorInputForLook)
 			{
-				lookFromTouch = false;
 				LookInput(value.Get<Vector2>());
 			}
 		}
-
+		
 		public void OnJump(InputValue value)
 		{
 			JumpInput(value.isPressed);
 		}
-
-		public void OnSprint(InputValue value)
-		{
-			SprintInput(value.isPressed);
-		}
-
+		
 		public void OnShoot(InputValue value)
 		{
 			ShootInput(value.isPressed);
 		}
 
-#endif
 		public void ShootInput(bool newShootState)
 		{
 			shoot = newShootState;
@@ -67,17 +54,12 @@ namespace StarterAssets
 		{
 			look = newLookDirection;
 		}
-
+		
 		public void JumpInput(bool newJumpState)
 		{
 			jump = newJumpState;
 		}
 
-		public void SprintInput(bool newSprintState)
-		{
-			sprint = newSprintState;
-		}
-		
 		private void OnApplicationFocus(bool hasFocus)
 		{
 			SetCursorState(cursorLocked);

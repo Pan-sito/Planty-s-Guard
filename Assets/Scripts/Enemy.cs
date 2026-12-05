@@ -18,6 +18,8 @@ public class Enemy : MonoBehaviour
 
     private Animator animator;
 
+    public GameObject item;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -49,12 +51,26 @@ public class Enemy : MonoBehaviour
             GetComponent<CapsuleCollider>().enabled = false;
             animator.SetTrigger("Death");
             agent.isStopped = true;
+            Instantiate(item, new Vector3(transform.position.x, 1, transform.position.z),Quaternion.identity);
             Destroy(gameObject, 5f);
+        }
+    }
+    private void OnCollisionStay(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Planty"))
+        {
+            animator.SetTrigger("Attack");
         }
     }
 
     private void FollowPlayer()
     {
-        agent.destination = GameObject.FindGameObjectWithTag("Player").transform.position;      
+        agent.destination = GameObject.FindGameObjectWithTag("Planty").transform.position;      
+    }
+
+    private void OnEnable()
+    {
+        Victory.instance.totalEnemys++;
+        Victory.instance.UpdateText();
     }
 }
