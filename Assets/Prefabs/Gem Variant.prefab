@@ -14,15 +14,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: f90fe26a0a9002940951c4b54043cda3, type: 2}
     - target: {fileID: 3959008032928451102, guid: d18be603c12f9784d8fe93db62320530, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.1462946
+      value: 8.380174
       objectReference: {fileID: 0}
     - target: {fileID: 3959008032928451102, guid: d18be603c12f9784d8fe93db62320530, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.25755545
+      value: 0.25755537
       objectReference: {fileID: 0}
     - target: {fileID: 3959008032928451102, guid: d18be603c12f9784d8fe93db62320530, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.597067
+      value: 4.267372
       objectReference: {fileID: 0}
     - target: {fileID: 3959008032928451102, guid: d18be603c12f9784d8fe93db62320530, type: 3}
       propertyPath: m_LocalRotation.w
@@ -87,6 +87,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cebf3def460fc54e87ddf5abc4d9f47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gems
+  audioSource: {fileID: 0}
+  gemSound: {fileID: 8300000, guid: 93e5083e138fce244ad5ee6338288ce1, type: 3}
 --- !u!135 &-802176109936323040
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -106,8 +108,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.25295997
-  m_Center: {x: -0.00095102936, y: 0.0054045543, z: 0.000004550442}
+  m_Radius: 0.7529602
+  m_Center: {x: -0.0009508133, y: 0.5054046, z: 0.000004529953}
 --- !u!95 &5677913543859163339
 Animator:
   serializedVersion: 7

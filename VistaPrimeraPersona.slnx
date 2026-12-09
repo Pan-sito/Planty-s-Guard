@@ -1,10 +1,10 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Alebardium.BloodlinesUI.csproj" />
-  <Project Path="Unity.StarterAssets.csproj" />
   <Project Path="UnityTechnologies.ParticlePack.csproj" />
+  <Project Path="URPWizard.csproj" />
+  <Project Path="Unity.StarterAssets.csproj" />
   <Project Path="UnityTechnologies.ParticlePack.Editor.csproj" />
   <Project Path="Unity.StarterAssets.Editor.csproj" />
-  <Project Path="URPWizard.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>

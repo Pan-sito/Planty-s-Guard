@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -19,20 +20,48 @@ public class Enemy : MonoBehaviour
     private Animator animator;
 
     public GameObject item;
+    public AudioSource audioSource;
+    public AudioClip hitSound;
+    public AudioClip damageSound;
+    public AudioClip deathSound;
+    private float timer = 2f;
+    public Transform gemOrigin;
+    private enum enemyState
+    {
+        tracking,
+        attacking
+        
+    }
+    private enemyState state;
 
     void Start()
     {
+        state = enemyState.tracking;
+        audioSource = GetComponent<AudioSource>();
         agent = GetComponent<NavMeshAgent>();
         InvokeRepeating("FollowPlayer", 1f, 0.5f);
         maxHealth = health;
         animator = GetComponentInChildren<Animator>();
     }
 
+    private void Update()
+    {
+        if (state == enemyState.attacking) 
+        {
+            timer += Time.deltaTime;        
+        }
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
+        if(collision.gameObject.CompareTag("Planty"))
+        {
+            state = enemyState.attacking;
+        }
         if (collision.gameObject.CompareTag("Bullet"))
         {
             TakeDamage(collision);
+            audioSource.PlayOneShot(hitSound);
         }
     }
 
@@ -51,15 +80,21 @@ public class Enemy : MonoBehaviour
             GetComponent<CapsuleCollider>().enabled = false;
             animator.SetTrigger("Death");
             agent.isStopped = true;
-            Instantiate(item, new Vector3(transform.position.x, 1, transform.position.z),Quaternion.identity);
+            Instantiate(item, gemOrigin.position,Quaternion.identity);
             Destroy(gameObject, 5f);
+            audioSource.PlayOneShot(deathSound);
         }
     }
     private void OnCollisionStay(Collision collision)
     {
         if (collision.gameObject.CompareTag("Planty"))
         {
-            animator.SetTrigger("Attack");
+            if (timer > 2f)
+            {
+                timer = 0;
+                animator.SetTrigger("Attack");
+                audioSource.PlayOneShot(damageSound);
+            }   
         }
     }
 

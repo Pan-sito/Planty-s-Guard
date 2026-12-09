@@ -12,6 +12,9 @@ public class Planty : MonoBehaviour
     private float invulnerabilityTimer;
 
     public Image healthBar;
+
+    public AudioSource audioSource;
+    public AudioClip plantyDamage;
     
     void Start()
     {
@@ -31,6 +34,7 @@ public class Planty : MonoBehaviour
             Enemy enemy = collision.gameObject.GetComponent<Enemy>();
             health -= enemy.damage;
             healthBar.fillAmount = health / maxHealth;
+            audioSource.PlayOneShot(plantyDamage);
             if (health <= 0)
             {
                 GameOver.instance.Defeat();

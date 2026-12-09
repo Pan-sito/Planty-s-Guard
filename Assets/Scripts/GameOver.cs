@@ -8,6 +8,8 @@ public class GameOver : MonoBehaviour
     public GameObject defeatScreen;
 
     public static GameOver instance;
+    public AudioSource music;
+
 
     private void Awake()
     {
@@ -24,6 +26,7 @@ public class GameOver : MonoBehaviour
     public void Defeat()
     {
         defeatScreen.SetActive(true);
+        music.Stop();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0f;

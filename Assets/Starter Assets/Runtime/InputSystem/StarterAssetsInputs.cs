@@ -7,16 +7,16 @@ namespace StarterAssets
 {
 	public class StarterAssetsInputs : MonoBehaviour
 	{
-		[Header("Character Input Values")]
 		public Vector2 move;
 		public Vector2 look;
 		public bool jump;
 		public bool shoot;
 
-        [Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
 
+		public AudioSource audiosource;
+		public AudioClip shootSound;
 		public void OnMove(InputValue value)
 		{
 			MoveInput(value.Get<Vector2>());
@@ -38,6 +38,7 @@ namespace StarterAssets
 		public void OnShoot(InputValue value)
 		{
 			ShootInput(value.isPressed);
+			audiosource.PlayOneShot(shootSound);
 		}
 
 		public void ShootInput(bool newShootState)

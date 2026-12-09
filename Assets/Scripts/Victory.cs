@@ -25,6 +25,9 @@ public class Victory : MonoBehaviour
 
     private int enemysToSpawn = 3;
 
+    public GameObject controlsText;
+    public AudioSource music;
+
     private void Awake()
     {
         instance = this;
@@ -41,6 +44,10 @@ public class Victory : MonoBehaviour
     void Update()
     {
         gemsText.text = $"x {totalGems}";
+        if(enemysDefeated >= 1)
+        {
+            controlsText.SetActive(false);
+        }
         if (enemysDefeated == totalEnemys)
         {
             if(actualHorde != 4)
@@ -63,6 +70,7 @@ public class Victory : MonoBehaviour
         if (actualHorde == totalHordes + 1)
         {
             victoryScreen.SetActive(true);
+            music.Stop();
             Time.timeScale = 0f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
