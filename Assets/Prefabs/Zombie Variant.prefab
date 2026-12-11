@@ -443,6 +443,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1617786124806839472}
   m_SourcePrefab: {fileID: 100100000, guid: 970a0e0414fa8be4695cbe8c3d95afd7, type: 3}
+--- !u!137 &6441520104114358728 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7770752821320799135, guid: 970a0e0414fa8be4695cbe8c3d95afd7, type: 3}
+  m_PrefabInstance: {fileID: 3653442818090130007}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7319977426219264853 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6279823610682781954, guid: 970a0e0414fa8be4695cbe8c3d95afd7, type: 3}
@@ -475,6 +480,11 @@ MonoBehaviour:
   damageSound: {fileID: 8300000, guid: 3f3c83c548370904991ae8ec8618938e, type: 3}
   deathSound: {fileID: 8300000, guid: b8587fec61ccb6a419351d2ed822322e, type: 3}
   gemOrigin: {fileID: 8252084310687190589}
+  enemyRenderers:
+  - {fileID: 6441520104114358728}
+  flashCount: 3
+  flashDuration: 0.08
+  deathParticle: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
 --- !u!195 &7342371668170965629
 NavMeshAgent:
   m_ObjectHideFlags: 0
